@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes n = 1, m = 1 and j = 0. Zero matrices and singular matrices are in the family domain, and dimension-zero cases are excluded by the size hypotheses.",
+      "clause": "matrix-families",
+      "conclusion": "The same coefficient must satisfy the inequality for each dimension, each finite family, and each spectral index. It is fixed before the universal quantifiers.",
+      "definitions": "The index types Fin n and Fin m give n rows, n columns, and m family members. The scalar field ℂ is the default complex setting of §1.",
+      "dependencies": "The finite matrix and summation notation comes from Mathlib. The two finite index types are fixed by the universally quantified sizes in the target.",
+      "hypotheses": "Positivity applies only to the two sizes. There is no normality, invertibility, positivity of the summands, or restriction on the polar factor of their sum.",
+      "nonvacuity": "Both index types have a member when n = m = 1. Taking the unique summand to be the scalar identity produces a nonzero instance of the bound at j = 0.",
+      "quantifiers": "At each fixed real coefficient, n and m range over all natural numbers subject to positivity. The family X is universally quantified and line 25 ranges over all natural j.",
+      "scope_and_credit": "The family quantifiers belong to Corollary 2.4 and use the paper’s default complex setting. The separately stated real reading in §1 is not an additional independent quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular inputs are admitted since the positive semidefinite square root is defined with zero eigenvalues. The zero matrix has symmetric modulus zero.",
+      "clause": "symmetric-modulus",
+      "conclusion": "The result is the arithmetic symmetric modulus of §1. Its positive semidefiniteness supplies Hermitian input for the ordered eigenvalue function.",
+      "definitions": "The adjoint is Aᴴ. The two Gram matrices Aᴴ * A and A * Aᴴ represent X*X for X equal to A and Aᴴ respectively. CFC.sqrt takes the positive square roots, averaged with real factor 1/2.",
+      "dependencies": "Matrix multiplication, conjugate transpose, real scalar multiplication, matrix order, and continuous functional calculus are supplied through Mathlib.",
+      "hypotheses": "Every input is a complex square matrix. Positivity required for the square root follows for both Gram products, without a Hermitian or normality hypothesis on the input.",
+      "nonvacuity": "At the identity both Gram matrices and both square roots are the identity. Their average again gives the identity, supplying a nonzero spectral test input.",
+      "quantifiers": "The same function is evaluated on each summand and on their sum, in each of the positive dimensions quantified by UniformBound.",
+      "scope_and_credit": "The modulus definition is due to the source as used in §1. This clause uses the arithmetic mean of the right moduli and does not substitute the quadratic symmetric modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank r = 1 uses k = 0, r = n uses k = n − 1, and the next rank r = n + 1 uses the first zero outside the spectrum.",
+      "clause": "ordered-eigenvalues",
+      "conclusion": "For 1 ≤ r ≤ n the target evaluates rank k = r − 1. For r > n its conditional returns zero. The rank comparison is unaffected by the index type cast.",
+      "definitions": "The ordered Hermitian spectrum eigenvalues₀ lists eigenvalues in nonincreasing order with multiplicity. Fin.cast changes the index type along the equality of cardinalities and keeps the rank value.",
+      "dependencies": "The order and multiplicity of eigenvalues₀ are Mathlib spectral semantics. The paper states nonincreasing order and zero padding after Corollary 1.3 on p. 2.",
+      "hypotheses": "The proof argument hA supplies Hermitian structure for spectral evaluation. In use, the moduli and their sum are positive semidefinite, so the ranked spectrum agrees with the source’s singular-value convention on those inputs.",
+      "nonvacuity": "For n = 1 and the identity, rank zero of the target spectrum is one. A rank at or beyond n uses the other branch and returns zero.",
+      "quantifiers": "Within UniformBound the eigenvalue function is evaluated for every j in ℕ on both Hermitian matrices. Each call takes its own zero-based rank k.",
+      "scope_and_credit": "Rank conventions support the precise inequality of Corollary 2.4. The singular-value convention is used on positive semidefinite matrices, where singular values equal the ordered eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 both sides use the largest eigenvalue. If j ≥ n then 3*j ≥ n as well and both values are zero. If only the left index is beyond range, the right eigenvalue is still evaluated at j.",
+      "clause": "eigenvalue-inequality",
+      "conclusion": "The left eigenvalue is bounded above by c times the right eigenvalue. This preserves the direction, the allocation of the coefficient, and both ranks of Corollary 2.4.",
+      "definitions": "The left matrix takes the symmetric modulus after summation and the right matrix sums the individual symmetric moduli. The rank shifts decode as r − 1 = 3j and r − 1 = j.",
+      "dependencies": "Mathlib finite sums and the local modulus and eigenvalue definitions give the two sides. Their numerical spectrum is independent of the choice of Hermitian proof witnesses.",
+      "hypotheses": "Each matrix used by the spectrum is Hermitian since it is positive semidefinite. The two existential proof witnesses certify this fact and do not add a selectable numerical parameter.",
+      "nonvacuity": "For the family consisting of the scalar identity at n = m = 1 and j = 0 the inequality reads 1 ≤ c, and therefore genuinely constrains the coefficient.",
+      "quantifiers": "The two sums use all k in Fin m. After the family is chosen, the target quantifies every j : ℕ for the fixed real coefficient of UniformBound.",
+      "scope_and_credit": "Bourin and Lee establish this universal inequality at c equal to √2 in Corollary 2.4. Corollary 3.5 adds the polar Hermitian hypothesis for its coefficient-one result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar identity case alone forces admissible coefficients to be at least one, so allowing all real candidates does not add spurious negative admissible members.",
+      "clause": "least-coefficient",
+      "conclusion": "The affirmative proposition says √2 works and no smaller real coefficient works uniformly. Its negation would answer the frozen question in the other direction.",
+      "definitions": "IsLeast asserts membership of Real.sqrt 2 in the admissible set and a lower bound by that value on every member. This expresses an attained minimum.",
+      "dependencies": "The least-element statement uses the real order, Real.sqrt and the local UniformBound. The parameter optimization preceding Corollary 2.4 proves the upper estimate used in that corollary.",
+      "hypotheses": "The underlying admissibility conditions are exactly those of the complex matrix inequality on p. 3, with positive sizes and no sign threshold added to the real coefficient.",
+      "nonvacuity": "Corollary 2.4 supplies an admissible coefficient, so the set is nonempty. The p. 2 example cited from Teng Zhang concerns the failure at coefficient one and does not decide leastness at √2.",
+      "quantifiers": "The set in IsLeast ranges over all real coefficients. The same coefficient must satisfy UniformBound for every admissible n, m, X and j.",
+      "scope_and_credit": "Jean-Christophe Bourin and Eun-Young Lee ask the sharpness question on p. 4. This target covers the first named corollary, 2.4. The symmetric-norm question at Corollary 2.5 has its own candidate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f9675c137fd4068bba423729d46df38da2145c00f9182ea40f45f744722b0d0",
+  "repository": "lean4human/L4H-20261210-061415-82DE-BourinLeeQ26EigenvalueSqrtTwo",
+  "reviewer_operation": "site-review-Iv0yAHd_mkj3YTeYzPT8dgw2lYKSUdvQCbwjps5Gm5U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the positive sizes and arbitrary family, the symmetric modulus, the descending spectrum with zero padding, both sides and all indices of the eigenvalue inequality, and leastness over all admissible real constants. These are the hypotheses, definitions and proof obligations of the frozen README for the first branch of Question 2.6. The bound itself is Corollary 2.4, and the independent symmetric-norm branch refers to Corollary 2.5.",
+  "source_digest": "e81b7720d41fab869dae68d94df9e22a475d6d0997cb0d9253c611a352273395",
+  "target_id": "proposition"
+}
