@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061415-82DE-BourinLeeQ26EigenvalueSqrtTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $\\sqrt{2}$ the least real constant $c$ such that for all positive integers $n,m$, every family $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$, and every integer $j\\ge 0$, the following inequality holds?\n$$\n\\lambda_{1+3j}^{\\downarrow}\\!\\left(\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right)\n\\le c\\,\\lambda_{1+j}^{\\downarrow}\\!\\left(\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right).\n$$\nCorollary 2.4 establishes the inequality with $c=\\sqrt{2}$.",
+          "title": "The optimal eigenvalue constant in Bourin–Lee Question 2.6",
+          "value": "The question asks how much the symmetric modulus of a sum can enlarge its ordered eigenvalues relative to those of the sum of the individual symmetric moduli."
+        },
+        "zh": {
+          "statement": "使下列不等式对任意正整数 $n,m$、任意一族矩阵 $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$ 以及任意整数 $j\\ge 0$ 都成立的最小实常数 $c$ 是 $\\sqrt{2}$ 吗？\n$$\n\\lambda_{1+3j}^{\\downarrow}\\!\\left(\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right)\n\\le c\\,\\lambda_{1+j}^{\\downarrow}\\!\\left(\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right).\n$$\n推论 2.4 已证明取 $c=\\sqrt{2}$ 时该不等式成立。",
+          "title": "Bourin–Lee 第 2.6 问中的最佳特征值常数",
+          "value": "这道题问的是，与各项对称模之和的相应特征值相比，矩阵和的对称模能把指定的有序特征值放大多少。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Bourin",
+          "Eun-Young Lee"
+        ],
+        "locator": "arXiv:2602.19607v1, §2, Question 2.6, printed and PDF p. 4, directly after Corollary 2.5. The first of the two corollaries named in the question is Corollary 2.4 on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Bourin and Lee establish the universal bound with $c=\\sqrt{2}$ in Corollary 2.4. The two-matrix operator norm example of Teng Zhang reported on p. 2 rules out $c=1$ at $n=m=2$ and $j=0$, since the operator norm of the sum of the two symmetric moduli is at most the sum of their operator norms. Corollary 3.5 gives the restricted result at $c=1$ for polar Hermitian sums, with left index $1+2j$.",
+        "revision": "6bd73166a30e5f8fbfd74205140e3ec2d1f23602",
+        "sha256": "e81b7720d41fab869dae68d94df9e22a475d6d0997cb0d9253c611a352273395"
+      },
+      "state": "preparing",
+      "target_digest": "fdfd192f5a0dc60f3f88486e45c29c541f326ceb0155e96991e4db0806f295cd"
+    }
+  }
 }
