@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for all positive integers $n,m$, every family $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$, and every integer $j\\ge 0$",
+      "id": "matrix-families",
+      "lean_fragment": "  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ X : Fin m → Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex square matrix $X$, write $X^*$ for its conjugate transpose, $|X|=(X^*X)^{1/2}$ for its right modulus, and $|X|_{\\mathrm{sym}}=\\tfrac12\\bigl(|X|+|X^*|\\bigr)$ for its symmetric modulus. The square root is the positive semidefinite one.",
+      "id": "symmetric-modulus",
+      "lean_fragment": "noncomputable def BourinLeeCorollary24.symmetricModulus {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  (1 / 2 : ℝ) • (CFC.sqrt (Aᴴ * A) + CFC.sqrt (A * Aᴴ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive semidefinite matrix $H\\in M_n(\\mathbb C)$, $\\lambda_r^{\\downarrow}(H)$ is its $r$th largest eigenvalue counted with multiplicity, with $\\lambda_r^{\\downarrow}(H)=0$ for $r>n$.",
+      "id": "ordered-eigenvalues",
+      "lean_fragment": "noncomputable def BourinLeeCorollary24.eigenvalue {n : ℕ}\n    {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) (k : ℕ) : ℝ :=\n  if hk : k < n then\n    hA.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm ⟨k, hk⟩)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lambda_{1+3j}^{\\downarrow}\\!\\left(\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right)\n\\le c\\,\\lambda_{1+j}^{\\downarrow}\\!\\left(\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right).\n$$",
+      "id": "eigenvalue-inequality",
+      "lean_fragment": "      let totalModulus := BourinLeeCorollary24.symmetricModulus (∑ k, X k)\n      let sumOfModuli := ∑ k, BourinLeeCorollary24.symmetricModulus (X k)\n      ∃ (hTotal : totalModulus.IsHermitian) (hSum : sumOfModuli.IsHermitian),\n        ∀ j : ℕ,\n          BourinLeeCorollary24.eigenvalue hTotal (3 * j) ≤\n            c * BourinLeeCorollary24.eigenvalue hSum j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\sqrt{2}$ the least real constant $c$",
+      "id": "least-coefficient",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsLeast {c : ℝ | BourinLeeCorollary24.UniformBound c} (Real.sqrt 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6bd73166a30e5f8fbfd74205140e3ec2d1f23602",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for the least real coefficient valid simultaneously for all positive dimensions, nonempty finite families of complex matrices, and nonnegative spectral indices.",
+      "credit": "Jean-Christophe Bourin and Eun-Young Lee posed Question 2.6 and established admissibility at the stated coefficient in Corollary 2.4 of arXiv:2602.19607v1.",
+      "motivation": "How large can a prescribed eigenvalue of the symmetric modulus of a sum be, compared with the corresponding estimate from the sum of the individual symmetric moduli?",
+      "statement": "Is $\\sqrt{2}$ the least real constant $c$ such that for all positive integers $n,m$, every family $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$, and every integer $j\\ge 0$, the following inequality holds?\n$$\n\\lambda_{1+3j}^{\\downarrow}\\!\\left(\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right)\n\\le c\\,\\lambda_{1+j}^{\\downarrow}\\!\\left(\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right).\n$$\nCorollary 2.4 establishes the inequality with $c=\\sqrt{2}$.",
+      "title": "The optimal eigenvalue constant in Bourin–Lee Question 2.6"
+    },
+    "zh": {
+      "contribution": "形式命题询问同时适用于任意正维数、非空有限复矩阵族和非负整数下标的最小实系数。",
+      "credit": "Jean-Christophe Bourin 与 Eun-Young Lee 在 arXiv:2602.19607v1 的第 2.6 问提出该问题，并已在推论 2.4 证明所给系数可用。",
+      "motivation": "给定矩阵族，矩阵和的对称模的指定特征值，相对于各矩阵对称模之和的指定特征值，最多能放大多少？",
+      "statement": "使下列不等式对任意正整数 $n,m$、任意一族矩阵 $X_1,\\ldots,X_m\\in M_n(\\mathbb C)$ 以及任意整数 $j\\ge 0$ 都成立的最小实常数 $c$ 是 $\\sqrt{2}$ 吗？\n$$\n\\lambda_{1+3j}^{\\downarrow}\\!\\left(\\left|\\sum_{k=1}^{m}X_k\\right|_{\\mathrm{sym}}\\right)\n\\le c\\,\\lambda_{1+j}^{\\downarrow}\\!\\left(\\sum_{k=1}^{m}|X_k|_{\\mathrm{sym}}\\right).\n$$\n推论 2.4 已证明取 $c=\\sqrt{2}$ 时该不等式成立。",
+      "title": "Bourin–Lee 第 2.6 问中的最佳特征值常数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061415-82DE-BourinLeeQ26EigenvalueSqrtTwo",
+  "review_scope": {
+    "boundary_cases": "Both ranks are largest at j = 0. Every out-of-range rank is zero. Singleton dimensions and family lengths, singular inputs and zero matrices are allowed.",
+    "correspondence": {
+      "conclusion": "Real.sqrt 2 belongs to the set of admissible real coefficients and is below or equal to every element of that set.",
+      "correspondence": "The human ranks 1+3j and 1+j become 3*j and j in the Lean spectrum. The two sums apply the symmetric modulus in the respective orders stated in the corollary.",
+      "definitions": "The positive square roots of the two Gram matrices define the arithmetic symmetric modulus. The ordered spectrum includes multiplicity and zero padding.",
+      "hypotheses": "Dimensions and family lengths are positive integers. Every family of square complex matrices and every nonnegative integer j is allowed.",
+      "reviewer": "site-review-Iv0yAHd_mkj3YTeYzPT8dgw2lYKSUdvQCbwjps5Gm5U",
+      "scope": "The scope is the first branch of Question 2.6, which concerns all families for the eigenvalue estimate in the complex matrix setting of §1.",
+      "source_statement": "arXiv:2602.19607v1, §2, Question 2.6 on p. 4, for the eigenvalue inequality of Corollary 2.4 on p. 3."
+    },
+    "dependencies": "The target imports Mathlib for matrix operations, ordered Hermitian spectra, continuous functional calculus and the real order. The source definitions and padding are in §1 on pp. 1–2.",
+    "domains": "Complex square matrices indexed by Fin n, families indexed by Fin m, nonnegative j represented by ℕ, and real candidate coefficients.",
+    "nonvacuity": "With n = m = 1 and the scalar identity at j = 0, the inequality reads 1 ≤ c. Corollary 2.4 gives admissibility at √2.",
+    "preparer": "site-publication-6bd73166a30e5f8fbfd74205140e3ec2d1f23602",
+    "reviewer": "site-review-Iv0yAHd_mkj3YTeYzPT8dgw2lYKSUdvQCbwjps5Gm5U",
+    "source_sha256": "e81b7720d41fab869dae68d94df9e22a475d6d0997cb0d9253c611a352273395",
+    "target_digest": "fdfd192f5a0dc60f3f88486e45c29c541f326ceb0155e96991e4db0806f295cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Bourin",
+      "Eun-Young Lee"
+    ],
+    "locator": "arXiv:2602.19607v1, §2, Question 2.6, printed and PDF p. 4, directly after Corollary 2.5. The first of the two corollaries named in the question is Corollary 2.4 on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Bourin and Lee establish the universal bound with $c=\\sqrt{2}$ in Corollary 2.4. The two-matrix operator norm example of Teng Zhang reported on p. 2 rules out $c=1$ at $n=m=2$ and $j=0$, since the operator norm of the sum of the two symmetric moduli is at most the sum of their operator norms. Corollary 3.5 gives the restricted result at $c=1$ for polar Hermitian sums, with left index $1+2j$.",
+    "revision": "6bd73166a30e5f8fbfd74205140e3ec2d1f23602",
+    "sha256": "e81b7720d41fab869dae68d94df9e22a475d6d0997cb0d9253c611a352273395"
+  },
+  "source_digest": "e81b7720d41fab869dae68d94df9e22a475d6d0997cb0d9253c611a352273395",
+  "sources": {
+    "README.md": {
+      "sha256": "e81b7720d41fab869dae68d94df9e22a475d6d0997cb0d9253c611a352273395"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- The average of the right moduli of a matrix and its adjoint. -/\nnoncomputable def BourinLeeCorollary24.symmetricModulus {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  (1 / 2 : ℝ) • (CFC.sqrt (Aᴴ * A) + CFC.sqrt (A * Aᴴ))\n\n/-- Ordered Hermitian eigenvalues with multiplicity, indexed from zero and padded by zeros. -/\nnoncomputable def BourinLeeCorollary24.eigenvalue {n : ℕ}\n    {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) (k : ℕ) : ℝ :=\n  if hk : k < n then\n    hA.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm ⟨k, hk⟩)\n  else 0\n\n/-- A coefficient valid in every dimension, for every finite family and every index in the bound. -/\ndef BourinLeeCorollary24.UniformBound (c : ℝ) : Prop :=\n  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ X : Fin m → Matrix (Fin n) (Fin n) ℂ,\n      let totalModulus := BourinLeeCorollary24.symmetricModulus (∑ k, X k)\n      let sumOfModuli := ∑ k, BourinLeeCorollary24.symmetricModulus (X k)\n      ∃ (hTotal : totalModulus.IsHermitian) (hSum : sumOfModuli.IsHermitian),\n        ∀ j : ℕ,\n          BourinLeeCorollary24.eigenvalue hTotal (3 * j) ≤\n            c * BourinLeeCorollary24.eigenvalue hSum j\n\n/-- The eigenvalue subquestion of Bourin and Lee's Question 2.6. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast {c : ℝ | BourinLeeCorollary24.UniformBound c} (Real.sqrt 2)\n",
+    "state": "preparing",
+    "target_digest": "fdfd192f5a0dc60f3f88486e45c29c541f326ceb0155e96991e4db0806f295cd"
+  },
+  "target_id": "proposition"
+}

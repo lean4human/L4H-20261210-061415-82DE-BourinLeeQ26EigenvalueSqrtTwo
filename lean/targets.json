@@ -24,6 +24,30 @@
           "value": "这道题问的是，与各项对称模之和的相应特征值相比，矩阵和的对称模能把指定的有序特征值放大多少。"
         }
       },
+      "review": {
+        "boundary_cases": "Both ranks are largest at j = 0. Every out-of-range rank is zero. Singleton dimensions and family lengths, singular inputs and zero matrices are allowed.",
+        "correspondence": {
+          "conclusion": "Real.sqrt 2 belongs to the set of admissible real coefficients and is below or equal to every element of that set.",
+          "correspondence": "The human ranks 1+3j and 1+j become 3*j and j in the Lean spectrum. The two sums apply the symmetric modulus in the respective orders stated in the corollary.",
+          "definitions": "The positive square roots of the two Gram matrices define the arithmetic symmetric modulus. The ordered spectrum includes multiplicity and zero padding.",
+          "hypotheses": "Dimensions and family lengths are positive integers. Every family of square complex matrices and every nonnegative integer j is allowed.",
+          "reviewer": "site-review-Iv0yAHd_mkj3YTeYzPT8dgw2lYKSUdvQCbwjps5Gm5U",
+          "scope": "The scope is the first branch of Question 2.6, which concerns all families for the eigenvalue estimate in the complex matrix setting of §1.",
+          "source_statement": "arXiv:2602.19607v1, §2, Question 2.6 on p. 4, for the eigenvalue inequality of Corollary 2.4 on p. 3."
+        },
+        "dependencies": "The target imports Mathlib for matrix operations, ordered Hermitian spectra, continuous functional calculus and the real order. The source definitions and padding are in §1 on pp. 1–2.",
+        "domains": "Complex square matrices indexed by Fin n, families indexed by Fin m, nonnegative j represented by ℕ, and real candidate coefficients.",
+        "evidence": {
+          "audit_sha256": "4bb581c34cd867a0a093562026a9fb443dc32a0295318c45fb87ef6d5e14c689",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f9675c137fd4068bba423729d46df38da2145c00f9182ea40f45f744722b0d0"
+        },
+        "nonvacuity": "With n = m = 1 and the scalar identity at j = 0, the inequality reads 1 ≤ c. Corollary 2.4 gives admissibility at √2.",
+        "preparer": "site-publication-6bd73166a30e5f8fbfd74205140e3ec2d1f23602",
+        "reviewer": "site-review-Iv0yAHd_mkj3YTeYzPT8dgw2lYKSUdvQCbwjps5Gm5U",
+        "source_sha256": "e81b7720d41fab869dae68d94df9e22a475d6d0997cb0d9253c611a352273395",
+        "target_digest": "fdfd192f5a0dc60f3f88486e45c29c541f326ceb0155e96991e4db0806f295cd"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Bourin",
@@ -35,7 +59,7 @@
         "revision": "6bd73166a30e5f8fbfd74205140e3ec2d1f23602",
         "sha256": "e81b7720d41fab869dae68d94df9e22a475d6d0997cb0d9253c611a352273395"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fdfd192f5a0dc60f3f88486e45c29c541f326ceb0155e96991e4db0806f295cd"
     }
   }
